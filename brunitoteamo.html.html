@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Brunito</title>
+    <style>
+        :root {
+            --color-principal: #ff4d6d;
+            --color-secundario: #ffb7c5;
+            --fondo: #fff5f7;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--fondo);
+            font-family: 'Montserrat', sans-serif, Arial;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .step { display: none; animation: fadeIn 0.5s; }
+        .active { display: block; }
+
+        h1 { color: var(--color-principal); font-size: 2rem; }
+        p { color: #555; font-size: 1.2rem; line-height: 1.6; }
+
+        button {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover { transform: scale(1.05); background-color: #ff1a4a; }
+
+        #btn-no {
+            background-color: #999;
+            position: absolute;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--color-secundario);
+            animation: float 3s infinite ease-in;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="paso1" class="step active">
+            <h1>Hola, mi amor ❤️</h1>
+            <button onclick="siguiente(2)">Dale click al botón Brunito</button>
+        </div>
+
+        <div id="paso2" class="step">
+            <h1>Bruno Lavecchia</h1>
+            <p>Quiero decirte que eres la persona más especial de mi vida. Te amo con todo mi corazón, cada día más, y no me imagino un futuro sin vos.</p>
+            <button onclick="siguiente(3)">Tengo algo que decirte...</button>
+        </div>
+
+        <div id="paso3" class="step">
+            <h1>💍 ¿Te casarías conmigo?</h1>
+            <p>De parte de <strong>Adam Ortega</strong></p>
+            <div style="height: 100px; margin-top: 20px;">
+                <button onclick="siguiente(4)">¡SÍ! ❤️</button>
+                <button id="btn-no" onmouseover="escapar()">No</button>
+            </div>
+        </div>
+
+        <div id="paso4" class="step">
+            <h1>¡SIIII! 😍</h1>
+            <p>¡Eres el amor de mi vida! <br><strong>¿Vamos a festejar?</strong> 🥂✨</p>
+            <div style="font-size: 50px;">🎉💍🌹</div>
+        </div>
+    </div>
+
+    <script>
+        function siguiente(paso) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('paso' + paso).classList.add('active');
+            
+            if(paso === 4) lanzarConfeti();
+        }
+
+        function escapar() {
+            const btn = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function lanzarConfeti() {
+            for(let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Corazones de fondo constantes
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.classList.add('heart');
+            h.innerHTML = '🌸';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = '5s';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }, 1000);
+    </script>
+</body>
+</html>
